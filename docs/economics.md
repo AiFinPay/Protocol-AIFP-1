@@ -12,10 +12,14 @@ AiFinPay prices agent work as small, explicit, resource-scoped actions. The merc
 
 ## Fee Rule
 
+AiFinPay charges a **1–5% protocol fee** (100–500 basis points) on successful AIFP-1 merchant-monetization transactions. The standard commercial rate is 5%; lower rates are agreed individually. The merchant receives 95–99% before external network, gas, processor, FX or settlement costs. The fee is deducted from gross, not added on top. The separate AIFP-2/x402 route remains fee-free.
+
+See the [official AIFP-1 repository](https://github.com/AiFinPay/AIFP-1) for the canonical specification and implementation compatibility requirements. The commercial range does not establish that every rate is supported by deployed settlement implementations.
+
 | Rule | Value |
 |---|---|
-| AiFinPay Protocol Fee | 1% of every successful transaction |
-| Merchant settlement | 99% before external network or settlement costs |
+| AiFinPay Protocol Fee | 1–5% of successful AIFP-1 paid volume (standard 5%) |
+| Merchant settlement | 95–99% before external network or settlement costs |
 | External costs | Gas, processor, payout, FX, or settlement rail costs may apply separately |
 | Failed payment | No successful transaction fee |
 | Receipt verification | Merchant verifies locally without a per-request control-plane call |
@@ -25,8 +29,8 @@ AiFinPay prices agent work as small, explicit, resource-scoped actions. The merc
 ```mermaid
 flowchart LR
     Agent["Agent wallet"] --> Gross["Gross action price"]
-    Gross --> Fee["1% protocol fee"]
-    Gross --> Merchant["99% merchant settlement"]
+    Gross --> Fee["1–5% protocol fee"]
+    Gross --> Merchant["95–99% merchant settlement"]
     Merchant --> Costs["External network / settlement costs if applicable"]
     Merchant --> Payout["Merchant payout"]
 ```
