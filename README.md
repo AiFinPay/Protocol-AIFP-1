@@ -82,7 +82,9 @@ and machine-to-machine commerce. The intent is compatibility and specialization,
 | `complex` | `$0.00006` | Search, aggregation, multi-source queries, higher compute |
 | `premium` | `$0.00010` | AI inference, GPU workloads, deep analytics, premium data |
 
-AiFinPay charges a **1% protocol fee** on successful transactions. The remaining **99% settles to the merchant**, excluding any applicable payment-network, gas, processor, or settlement costs.
+AiFinPay charges a **1–5% protocol fee** (100–500 basis points) on successful AIFP-1 merchant-monetization transactions. The standard commercial rate is 5%; lower rates are agreed individually. The merchant receives 95–99% before external network, gas, processor, FX or settlement costs. The fee is deducted from gross, not added on top. The separate AIFP-2/x402 route remains fee-free.
+
+See the [official AIFP-1 repository](https://github.com/AiFinPay/AIFP-1) for the canonical specification and implementation compatibility requirements. The commercial range does not establish that every rate is supported by deployed settlement implementations.
 
 Learn more in [Protocol Economics](docs/economics.md).
 
